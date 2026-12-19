@@ -13,7 +13,12 @@ const io = new Server(server, {
 });
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/health', (_, res) => res.json({ ok: true }));
-app.get('/api/status', (_, res) => res.json({ online: io.engine.clientsCount }));
+app.get('/api/status', (_, res) => res.set('Cache-Control', 'no-store').json({ online: io.of('/').sockets.size }));
+
+function broadcastOnlineCount() {
+  const count = io.of('/').sockets.size;
+  io.emit('online-count', count);
+}
 
 // In-memory only: waiting users, pairs and reports reset when this free server restarts.
 const waiting = [];
@@ -75,8 +80,9 @@ function findMatch(socket, allowInterestFallback = false) {
 }
 
 io.on('connection', socket => {
-  socket.emit('online-count', io.engine.clientsCount);
-  io.emit('online-count', io.engine.clientsCount);
+  // Broadcast after Socket.IO has fully registered the new connection.
+  setImmediate(broadcastOnlineCount);
+  socket.on('get-online-count', () => socket.emit('online-count', io.of('/').sockets.size));
 
   socket.on('join-chat', data => {
     removeFromQueue(socket.id);
@@ -146,7 +152,7 @@ io.on('connection', socket => {
     preferences.delete(socket.id);
     blocked.delete(socket.id);
     lastMessageAt.delete(socket.id);
-    io.emit('online-count', io.engine.clientsCount);
+    setImmediate(broadcastOnlineCount);
   });
 });
 

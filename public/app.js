@@ -38,8 +38,16 @@ $('startChat').onclick = () => {
   $('status').textContent = 'Finding someone…'; $('messageInput').disabled = true; $('sendBtn').disabled = true;
   socket.emit('join-chat', { region, interests, matchInterests });
 };
-socket.on('online-count', count => $('onlineCount').textContent = Number(count || 0).toLocaleString());
-socket.on('connect', () => {});
+function setOnlineCount(value) {
+  const count = Math.max(0, Number(value) || 0);
+  $('onlineCount').textContent = count.toLocaleString();
+  $('onlineCountChat').textContent = count.toLocaleString();
+}
+socket.on('online-count', setOnlineCount);
+socket.on('connect', () => {
+  socket.emit('get-online-count');
+  fetch('/api/status', { cache: 'no-store' }).then(r => r.json()).then(d => setOnlineCount(d.online)).catch(() => {});
+});
 socket.on('connect_error', () => toast('Connection problem. Please refresh and try again.'));
 socket.on('searching', data => {
   $('status').textContent = data?.fallback ? 'Expanding your match…' : 'Looking for a stranger…';
