@@ -1,0 +1,21 @@
+<!-- Chatla Box Blogger page embed. Replace YOUR-RENDER-SERVICE with your deployed Render hostname. -->
+<style>
+  html, body { margin:0 !important; padding:0 !important; width:100%; min-height:100%; overflow:hidden; }
+  body { background:#07130f !important; }
+  .chatla-embed-wrap { position:fixed; inset:0; z-index:999999; width:100vw; height:100dvh; background:#07130f; }
+  .chatla-embed-wrap iframe { display:block; width:100%; height:100%; border:0; }
+  /* Hide common Blogger theme chrome while this page is open. */
+  body:has(.chatla-embed-wrap) header,
+  body:has(.chatla-embed-wrap) .header,
+  body:has(.chatla-embed-wrap) .Header,
+  body:has(.chatla-embed-wrap) .blog-header,
+  body:has(.chatla-embed-wrap) .sidebar,
+  body:has(.chatla-embed-wrap) .footer,
+  body:has(.chatla-embed-wrap) .Blog,
+  body:has(.chatla-embed-wrap) .post-title,
+  body:has(.chatla-embed-wrap) .post-header,
+  body:has(.chatla-embed-wrap) .post-footer { display:none !important; }
+</style>
+<div class="chatla-embed-wrap">
+  <iframe src="https://YOUR-RENDER-SERVICE.onrender.com/" title="Chatla Box anonymous text chat" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
