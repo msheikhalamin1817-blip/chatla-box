@@ -66,7 +66,15 @@ button,input{touch-action:manipulation;}
 .share-link-row input{min-width:0;flex:1;background:#0b1913;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);font-size:12px;}
 .share-link-row button,.share-grid a,.share-grid button{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:10px 12px;font-weight:700;font-size:12px;text-decoration:none;text-align:center;cursor:pointer;}
 .share-link-row button{background:var(--green);color:#03251b;border:0;white-space:nowrap;}
-.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:15px;}
-.share-grid a:hover,.share-grid button:hover{border-color:var(--green);}
+.share-apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 16px;}
+.share-app{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 3px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--text);font:600 11px inherit;text-decoration:none;text-align:center;cursor:pointer;}
+.share-app:hover,.share-app:focus-visible{background:var(--panel2);border-color:var(--line);outline:none;}
+.app-logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;box-shadow:0 4px 12px #0003;}
+.app-logo svg{width:29px;height:29px;fill:#fff;}
+.whatsapp-logo{background:#25D366}.whatsapp-logo svg{width:31px;height:31px;}
+.messenger-logo{background:linear-gradient(145deg,#00B2FF,#006AFF)}.messenger-logo .logo-cut{fill:#006AFF;}
+.facebook-logo{background:#1877F2}.facebook-logo svg{width:32px;height:32px;}
+.instagram-logo{background:linear-gradient(45deg,#FFB000,#F00075 55%,#7845D5)}.instagram-logo svg{fill:none;stroke:#fff;stroke-width:2}.instagram-logo .insta-dot{fill:#fff;stroke:none;}
+.more-logo{background:#34443d}.more-logo svg{fill:#fff;width:27px;}
 .share-card .primary{margin-top:5px;}
-@media(max-width:420px){.share-link-row{flex-wrap:wrap}.share-link-row input{flex-basis:100%}.share-link-row button{width:100%}}
+@media(max-width:420px){.share-link-row{flex-wrap:wrap}.share-link-row input{flex-basis:100%}.share-link-row button{width:100%}.share-apps{gap:2px}.app-logo{width:42px;height:42px;border-radius:13px}.share-app{font-size:10px;padding:8px 1px;}}
