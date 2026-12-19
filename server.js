@@ -27,6 +27,7 @@ const preferences = new Map();
 const blocked = new Map();
 const reports = [];
 const lastMessageAt = new Map();
+const messageOwners = new Map();
 const MAX_MESSAGE_LENGTH = 1000;
 const INTEREST_WAIT_MS = 12000;
 
@@ -103,7 +104,7 @@ io.on('connection', socket => {
 
   socket.on('message', raw => {
     const peer = partners.get(socket.id);
-    const message = String(raw || '').trim().slice(0, MAX_MESSAGE_LENGTH);
+    const message = String((raw && typeof raw === 'object' ? raw.text : raw) || '').trim().slice(0, MAX_MESSAGE_LENGTH);
     if (!peer || !message) return;
     const now = Date.now();
     const previous = lastMessageAt.get(socket.id) || 0;
@@ -112,7 +113,24 @@ io.on('connection', socket => {
       return;
     }
     lastMessageAt.set(socket.id, now);
-    io.to(peer).emit('message', { text: message, at: now });
+    const id = String(raw?.id || `${now}-${socket.id}`).slice(0, 100);
+    messageOwners.set(id, { sender: socket.id, receiver: peer });
+    if (messageOwners.size > 3000) messageOwners.delete(messageOwners.keys().next().value);
+    io.to(peer).emit('message', { text: message, id, at: now });
+    socket.emit('message-status', { id, status: 'sent' });
+  });
+
+  socket.on('message-seen', data => {
+    const id = String(data?.id || '').slice(0, 100);
+    const record = messageOwners.get(id);
+    if (!record || record.receiver !== socket.id) return;
+    io.to(record.sender).emit('message-status', { id, status: 'seen' });
+    messageOwners.delete(id);
+  });
+
+  socket.on('typing', active => {
+    const peer = partners.get(socket.id);
+    if (peer) io.to(peer).emit('typing', !!active);
   });
 
   socket.on('next', () => {
@@ -150,6 +168,7 @@ io.on('connection', socket => {
     removeFromQueue(socket.id);
     endPair(socket.id);
     preferences.delete(socket.id);
+    for (const [id, record] of messageOwners) if (record.sender === socket.id || record.receiver === socket.id) messageOwners.delete(id);
     blocked.delete(socket.id);
     lastMessageAt.delete(socket.id);
     setImmediate(broadcastOnlineCount);

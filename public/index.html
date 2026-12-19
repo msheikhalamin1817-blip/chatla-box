@@ -13,7 +13,7 @@
     <h1>Talk to one random stranger.</h1><p class="sub">Text only. No signup.</p>
     <div class="online"><span class="dot"></span><b id="onlineCount">0</b> strangers online now</div>
     <button class="primary" id="startOpen">Start chatting <span>→</span></button>
-    <div class="ad-placeholder"><div class="ad-icon">.bd</div><div><small>Sponsored</small><b>Make your next idea happen online.</b></div><span class="ad-tag">Ad</span></div>
+    <a class="ad-placeholder" href="https://goflie.lol/" target="_blank" rel="noopener noreferrer"><div class="ad-icon">▶</div><div><small>Sponsored</small><b>Discover movies and entertainment on Goflie.lol</b><span class="ad-description">Visit the website to explore its movie collection.</span></div><span class="ad-tag">Visit</span></a>
     <div class="privacy-pill">♙ &nbsp; Zero history</div>
     <div class="checks">✓ No signup, no profile &nbsp; ✓ Temporary chats<br>✓ Deleted when you leave</div>
     <p class="fine">We don't keep chat history. Messages are delivered live and are not stored by this demo. Reports are held temporarily in server memory for moderation testing and are cleared when the server restarts. You must be 18 or older to use this site.</p>
@@ -42,11 +42,12 @@
     <header class="chat-head"><div class="brand-mark small"><i></i><i></i></div><div><b id="chatTitle">Chatting with a stranger</b><small><span class="dot"></span> <span id="status">Connecting…</span><span class="online-chat"> · <b id="onlineCountChat">0</b> online</span></small></div><button id="menuToggle" class="dots">⋮</button>
       <div id="menu" class="menu hidden"><button id="endBtn">↪ &nbsp; End chat</button><button id="reportBtn" class="danger">⚑ &nbsp; Report stranger</button><button id="blockBtn" class="danger">⊘ &nbsp; Block stranger</button><hr><button id="soundBtn">♬ &nbsp; Sound: off</button><button id="darkBtn">☾ &nbsp; Dark mode: on</button></div>
     </header>
-    <div id="chatMessages" class="messages"><p class="system">You are now chatting with a stranger. Say hi!</p></div>
+    <div id="chatMessages" class="messages"><p class="system">You are now chatting with a stranger. Say hi!</p></div><div id="typingIndicator" class="typing-indicator hidden"><span class="typing-dots"><i></i><i></i><i></i></span><span>Stranger is typing...</span></div>
     <div class="composer"><button id="nextBtn" class="next">Next</button><input id="messageInput" maxlength="1000" placeholder="Type a message" autocomplete="off"><button id="sendBtn" class="send" aria-label="Send">➤</button></div>
   </section>
 </main>
 <div id="interestModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><b>Match by interests</b><button id="interestClose">×</button></div><p>Pick at least 3. We look for someone who shares them. We first look for shared interests. If no match is available after a short wait, matching may expand.</p><label class="university">UNIVERSITY <small>(optional)</small></label><input class="search" placeholder="Search: NSU, BUET, Dhaka…" disabled><small class="muted">University matching can be added in a future version.</small><div class="interest-title">INTERESTS <span id="selectedCount">0/6 selected · pick 3 more</span></div><div id="interestList" class="interest-list"></div><button id="useInterests" class="primary wide">Use these interests</button><button id="interestCancel" class="close-text">Close</button></div></div>
+<div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle"><div class="modal-card share-card"><div class="modal-head"><b id="shareTitle">Share Chatla Box with your friends</b><button id="shareClose" aria-label="Close">×</button></div><p>Invite your friends to meet new people and start a conversation.</p><div class="share-link-row"><input id="shareUrl" readonly value="https://chatla-box.onrender.com/"><button id="copyShare">Copy link</button></div><div class="share-grid"><a id="shareWhatsApp" target="_blank" rel="noopener">WhatsApp</a><a id="shareMessenger" target="_blank" rel="noopener">Messenger</a><a id="shareFacebook" target="_blank" rel="noopener">Facebook</a><a id="shareInstagram" target="_blank" rel="noopener">Instagram DM</a><button id="shareMore">More apps</button></div><button id="continueNext" class="primary wide">Continue to next chat</button></div></div>
 <div id="toast" class="toast hidden"></div>
 <script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
 </body></html>
